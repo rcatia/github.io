@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
     <!-- 站点图标 -->
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
     <style>
+        html,body {
+/* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
+    scroll-padding-top: 170px;
+/* 顺便开启原生平滑滚动，点击导航跳转时页面会顺滑滑动过去，体验直接拉满 */
+    scroll-behavior: smooth;
+}     
         /* 全局基础重置 */
         * {
             margin: 0;
@@ -29,13 +35,15 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 1.8rem 2rem;
+            z-index: 9999;
             background-color: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(12px);
-            z-index: 999;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            /* 核心修改：把上下内边距从1.8rem直接砍到12px，左右内边距砍到24px */
+            /* 导航栏总高度会自动收缩到164px，刚好只比140px高的Logo大一圈，完全不臃肿 */
+            padding: 12px 24px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
@@ -77,7 +85,7 @@
             min-height: 100vh;
             position: relative;
             overflow: hidden;
-            padding-top: 190px; /* 给顶部导航栏预留安全间距 */
+            padding-top: 175px; /* 给顶部导航栏预留安全间距 */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,10 +174,10 @@
         /* 移动端适配 */
         @media (max-width: 768px) {
             .navbar {
-                padding: 1.2rem 1.2rem;
+                padding: 0.8rem 1.6rem;
             }
             .site-logo {
-                height: 72px;
+                height: 64px;
             }
             .nav-menu {
                 gap: 1.2rem;
