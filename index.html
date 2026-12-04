@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ratia 粉丝频道</title>
+    <title>Rcatia Mechanical Clan</title>
     <style>
         * {
             margin: 0;
@@ -11,7 +11,6 @@
             box-sizing: border-box;
             font-family: system-ui, sans-serif;
         }
-        /* 导航栏样式 */
         nav {
             position: fixed;
             top: 0;
@@ -20,20 +19,17 @@
             background: rgba(255,255,255,0.95);
             backdrop-filter: blur(10px);
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
             z-index: 999;
             box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-        }
-        .nav-logo {
-            height: 40px;
         }
         .nav-links {
             display: flex;
             gap: 2rem;
             list-style: none;
         }
-      .nav-links a {
+        .nav-links a {
             text-decoration: none;
             color: #202124;
             font-weight: 500;
@@ -52,23 +48,27 @@
             align-items: center;
             text-align: center;
             padding: 0 5%;
-            margin-top: 60px;
-        }
-        .hero-logo {
-            height: 120px;
-            margin-bottom: 2rem;
         }
         .hero h1 {
-            font-size: 3rem;
-            color: #fff;
+            font-size: 4rem;
+            color: #ff2222;
+            font-weight: 900;
+            text-shadow: 3px 3px 0 #fff, -1px -1px 0 #000;
             margin-bottom: 1rem;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero h2 {
+            font-size: 2rem;
+            color: #000;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 #fff;
+            margin-bottom: 3rem;
         }
         .hero p {
-            font-size: 1.2rem;
-            color: rgba(255,255,255,0.95);
+            font-size: 1.5rem;
+            color: #fff;
             max-width: 700px;
-            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            line-height: 2;
         }
         @media (max-width: 768px) {
             .nav-links {
@@ -76,17 +76,16 @@
                 font-size: 0.9rem;
             }
             .hero h1 {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
-            .hero-logo {
-                height: 80px;
+            .hero h2 {
+                font-size: 1.3rem;
             }
         }
     </style>
 </head>
 <body>
     <nav>
-        < img src="./images/logo.webp" alt="Ratia Logo" class="nav-logo">
         <ul class="nav-links">
             <li><a href=" ">首页</a ></li>
             <li><a href="#resources">资源下载</a ></li>
@@ -95,9 +94,9 @@
         </ul>
     </nav>
     <section class="hero" id="home">
-        < img src="./images/logo.webp" alt="Ratia 大Logo" class="hero-logo">
-        <h1>To all my fellow Ratia fan!</h1>
-        <p>my Ratia channel webpage is now officially live! Thank you all for your support!</p >
+        <h1>Rcatia Mechanical Clan</h1>
+        <h2>100% FDM Tested 3D Printable Models</h2>
+        <p>To all my fellow Ratia fan!<br>my Ratia channel webpage is now officially live! Thank you all for your support!</p >
     </section>
 </body>
 </html>
