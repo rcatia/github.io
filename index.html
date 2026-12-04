@@ -230,25 +230,10 @@
     <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
-    <div class="hero-banner" id="home">
-        <div class="hero-content">
-            <!-- 这里放你的站点大标题、副标题和按钮 -->
-            <h1>100% FDM Tested 3D Printable Models</h1>
-            <p>所有模型经过实机测试，开箱即可打印</p >
-            <a href="#home" class="btn">浏览全部模型</a >
-        </div>
-    </div>
-       <a href="#models" class="logo-link">
+    <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
             <img src="./images/icons/logo_rcatia_white.webp" alt="Rcatia Logo" class="site-logo">
-            <!-- 动态视频Logo版本，替换上面img标签即可
-            <video class="site-logo" autoplay muted loop playsinline preload="auto">
-                <source src="./images/icons/logo_rcatia_animated.webm" type="video/webm">
-                <source src="./images/icons/logo_rcatia_animated.mp4" type="video/mp4">
-                < img src="./images/icons/logo_rcatia_static.webp" alt="Rcatia Logo">
-            </video>
-            -->
-        </a >
+         </a >
         <ul class="nav-menu">
             <li><a href="#home">首页</a ></li>
             <li><a href="#models">模型下载</a ></li>
@@ -258,6 +243,37 @@
     </nav>
     <!-- 全屏Hero大屏区域 -->
     <section class="hero-banner" id="home">
+        /* 首屏CTA按钮 专属发光样式 */
+.btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 2.8rem;
+    background-color: #ff7d00;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    /* 核心丝滑过渡属性，所有动画0.3秒缓动 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* 初始状态下隐藏光晕 */
+    box-shadow: 0 0 0 0 rgba(255, 125, 0, 0.7);
+}
+
+/* hover状态 发光效果 */
+.btn:hover {
+    transform: translateY(-2px);
+    background-color: #ff9500;
+    /* 向外扩散的柔和橙色光晕 */
+    box-shadow: 0 0 20px 8px rgba(255, 125, 0, 0.4);
+}
+
+/* 点击按下状态 回弹反馈 */
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px 4px rgba(255, 125, 0, 0.3);
+}
         <div class="hero-bg">
             <!-- 后续替换成你的全屏大图，取消下面img标签注释即可
             < img src="./images/banner/hero-main.webp" alt="Rcatia 3D打印站点首页" style="width:100%;height:100%;object-fit:cover;">
