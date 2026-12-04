@@ -1,130 +1,134 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rcatia Mechanical Clan</title>
+    <title>Rcatia - 3D Printable Models</title>
     <style>
-        html {
-            scroll-behavior: smooth; 
-        }
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: system-ui, sans-serif;
+            font-family: system-ui, -apple-system, sans-serif;
         }
-        nav {
-            position: fixed;
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        /* 全屏大屏Hero区域 */
+        .hero-banner {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
             top: 0;
+            left: 0;
+            z-index: 0;
+            /* 后续替换成你的大屏图路径：./images/banner/hero-main.webp */
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+.hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            padding: 1rem 5%;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            z-index: 999;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-        }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: #202124;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover {
-            color: #1a73e8;
-        }
-        .hero {
-            width: 100%;
-            min-height: 100vh;
-            background: url('./images/hero-bg.webp') center/cover no-repeat;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 5%;
+            padding: 2rem;
         }
-        .hero h1 {
-            font-size: 4rem;
-            color: #ff2222;
-            font-weight: 900;
-            text-shadow: 3px 3px 0 #fff, -1px -1px 0 #000;
+        .hero-overlay h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
             margin-bottom: 1rem;
-        }
-        .hero h2 {
-            font-size: 2rem;
-            color: #000;
             font-weight: 700;
-            text-shadow: 2px 2px 0 #fff;
-            margin-bottom: 3rem;
         }
-        .hero p {
-            font-size: 1.5rem;
-            color: #fff;
-            max-width: 700px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-            line-height: 2;
+        .hero-overlay p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            max-width: 800px;
+            opacity: 0.9;
         }
-        @media (max-width: 768px) {
-            .nav-links {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            .hero h2 {
-                font-size: 1.3rem;
-            }
+        /* 视频展示区域 */
+        .video-section {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        .video-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 强制16:9视频比例 */
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #1a1a1a;
+        }
+.video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* 后续替换成你的视频路径：./videos/showcase-main.webm */
+        }
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 1.2rem;
+            /* 视频上传前的占位提示，上传视频后可以删掉这个div */
         }
     </style>
 </head>
 <body>
-    <nav>
-        <ul class="nav-links">
-            <li><a href=" ">Home</a ></li>
-            <li><a href="#resources">Download</a ></li>
-            <li><a href="#about">About Rcatia</a ></li>
-            <li><a href="#contact">Contact Us</a ></li>
-        </ul>
-    </nav>
-    <section class="hero" id="home">
-        <h1>Rcatia Mechanical Clan</h1>
-        <h2>100% FDM Tested 3D Printable Models</h2>
-        <p>To all my fellow Ratia fan!<br>The Rcatia channel website is now officially live—thank you all for your support and interest!</p >
+    <!-- 全屏大屏图区域 -->
+    <section class="hero-banner">
+        <div class="hero-bg">
+            <!-- 后续把你的大屏图路径写到这里，替换掉上面的background渐变 -->
+            <!-- < img src="./images/banner/hero-main.webp" alt="Rcatia 3D打印站点首页" style="width:100%;height:100%;object-fit:cover;"> -->
+        </div>
+        <div class="hero-overlay">
+            <h1>Rcatia Mechanical Clan</h1>
+            <p>100% FDM Tested 3D Printable Models</p >
+        </div>
     </section>
-    <section id="resources" style="padding: 5rem 5%; background: rgba(0,0,0,0.85);">
-    <h2 style="text-align: center; color: #fff; font-size: 2.5rem; margin-bottom: 3rem;">3D打印模型资源库</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
-        <div style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
-            < img src="./images/rcathatoys-preview.webp" style="width: 100%; height: 200px; object-fit: cover;" alt="Rcathatoys V1 模型预览">
-            <div style="padding: 1.5rem;">
-                <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem;">Rcathatoys V1 全套模型</h3>
-                <p style="color: #666; margin-bottom: 1rem;">100% FDM打印测试通过，无需额外支撑，开箱即可切片打印</p >
-                <a href="https://github.com/rcatia/rcatia.github.io/raw/main/rcathatoys-v1.zip" download style="display: inline-block; padding: 0.6rem 1.5rem; background: #ff2222; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600;">立即下载模型
+
+    <!-- 视频展示区域 -->
+    <section class="video-section">
+        <h2>Model Showcase</h2>
+        <div class="video-container">
+            <video controls poster="./images/banner/video-poster.webp" preload="metadata">
+                <!-- 后续替换成你的视频源路径 -->
+                <!-- <source src="./videos/showcase-main.webm" type="video/webm"> -->
+                <!-- <source src="./videos/showcase-main.mp4" type="video/mp4"> -->
+                你的浏览器不支持HTML5视频播放
+            </video>
+            <div class="video-placeholder">
+                视频占位区域，上传视频后自动替换
             </div>
         </div>
-    </div>
-</section>
-    <section id="about" style="padding: 5rem 5%; background: #222;">
-    <div style="max-width: 800px; margin: 0 auto; color: #fff;">
-        <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">About Rcatia</h2>
-        <p style="font-size: 1.1rem; line-height: 1.8;">专注分享经过实机测试的3D打印模型，所有模型都经过FDM打印机实际打印验证，无需额外支撑，新手也能轻松打印出完美效果。</p >
-    </div>
-</section>
-<section id="contact" style="padding: 5rem 5%; background: #111;">
-    <div style="max-width: 800px; margin: 0 auto; color: #fff;">
-        <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 2rem;">Contact Us</h2>
-        <p style="font-size: 1.1rem; line-height: 1.8;">有任何模型定制、打印相关的问题，都可以通过频道私信联系我们，我们会尽快回复你的需求。</p >
-    </div>
-</section>
+    </section>
 </body>
 </html>
