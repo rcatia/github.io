@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全屏时钟</title>
+    <title>时钟</title>
     <style>
         * {
             margin: 0;
@@ -14,45 +14,41 @@
             width: 100vw;
             min-height: 100vh;
             background: #f0f0f0;
-            padding: 40px 60px;
+            padding: 80px 60px;
             user-select: none;
             overflow-x: hidden;
-            transition: background 0.3s ease;
-        }
-        /* 深色模式自动切换 */
-        body.dark-mode {
-            background: #121212;
-            color: #ffffff;
         }
 
-        /* 调整到Logo级别的时间尺寸，精致不突兀 */
+        /* 字号精准对齐Google首页Logo尺寸，精致不突兀 */
         .time-box {
-            font-size: 12vw;
+            font-size: 88px;
             font-weight: 400;
             font-family: monospace;
             color: #222222;
-            letter-spacing: 0.08em;
+            letter-spacing: 12px;
             line-height: 1;
-            margin-bottom: 24px;
-            transition: color 0.3s ease;
+            position: relative;
         }
-        body.dark-mode .time-box {
-            color: #ffffff;
+        /* 右下角PM标识，和截图布局完全一致 */
+        .pm-mark {
+            position: absolute;
+            right: 0;
+            bottom: -32px;
+            font-size: 32px;
+            letter-spacing: 4px;
+            opacity: 0.7;
         }
 
-        /* 对应缩小日期字号，和时间比例协调 */
+        /* 底部日期字号同步缩小，和时间比例协调 */
         .date-box {
-            font-size: 3vw;
+            font-size: 24px;
             font-weight: 300;
             color: #444444;
-            letter-spacing: 0.1em;
-            transition: color 0.3s ease;
-        }
-        body.dark-mode .date-box {
-            color: #cccccc;
+            margin-top: 60px;
+            letter-spacing: 8px;
         }
 
-        /* 底部功能按钮组 */
+        /* 底部功能按钮组，尺寸小巧不抢视觉重心 */
         .control-bar {
             position: fixed;
             bottom: 30px;
@@ -68,27 +64,17 @@
             border-radius: 4px;
             font-size: 14px;
             cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .control-btn:hover {
-            background: #eeeeee;
-        }
-        body.dark-mode .control-btn {
-            background: #333333;
-            color: #ffffff;
-            border-color: #666666;
-        }
-        body.dark-mode .control-btn:hover {
-            background: #444444;
         }
     </style>
 </head>
 <body>
-    <div class="time-box" id="clock">00:00:00</div>
+    <div class="time-box" id="clock">
+        00:00:00
+        <span class="pm-mark" id="pmMark">AM</span>
+    </div>
     <div class="date-box" id="date">2026年12月05日 周六</div>
 
     <div class="control-bar">
-        <button class="control-btn" id="fullscreenBtn">全屏</button>
         <button class="control-btn" id="darkBtn">深色模式</button>
         <button class="control-btn" id="dateToggle">隐藏日期</button>
         <button class="control-btn" id="modeToggle">24H模式</button>
@@ -101,13 +87,14 @@
         }
 
         // 全局状态配置
-        let is12HourMode = false;
+        let is12HourMode = true;
         let showDate = true;
 
         // 时间更新核心函数
         function updateClock() {
             const now = new Date();
             let hours = now.getHours();
+            let period = hours >= 12 ? 'PM' : 'AM';
             
             // 12小时模式转换
             if(is12HourMode) {
@@ -117,7 +104,8 @@
 
             const minutes = padZero(now.getMinutes());
             const seconds = padZero(now.getSeconds());
-            document.getElementById('clock').textContent = `${padZero(hours)}:${minutes}:${seconds}`;
+            document.getElementById('clock').childNodes.textContent = `${padZero(hours)}:${minutes}:${seconds}`;
+            document.getElementById('pmMark').textContent = period;
 
             // 格式化中文日期+星期
             const year = now.getFullYear();
@@ -129,16 +117,10 @@
         }
 
         // 功能按钮绑定
-        document.getElementById('fullscreenBtn').addEventListener('click', () => {
-            if(!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                document.exitFullscreen();
-            }
-        });
-
         document.getElementById('darkBtn').addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
+            document.body.style.background = document.body.style.background === '#121212' ? '#f0f0f0' : '#121212';
+            document.querySelector('.time-box').style.color = document.body.style.background === '#121212' ? '#ffffff' : '#222222';
+            document.querySelector('.date-box').style.color = document.body.style.background === '#121212' ? '#cccccc' : '#444444';
         });
 
         document.getElementById('dateToggle').addEventListener('click', (e) => {
@@ -149,6 +131,7 @@
 
         document.getElementById('modeToggle').addEventListener('click', (e) => {
             is12HourMode = !is12HourMode;
+            document.getElementById('pmMark').style.display = is12HourMode ? 'inline' : 'none';
             e.target.textContent = is12HourMode ? '12H模式' : '24H模式';
         });
 
@@ -159,4 +142,4 @@
         });
     </script>
 </body>
-</html>
+</html
