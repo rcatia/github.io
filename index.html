@@ -288,18 +288,19 @@ body {
 </section>
 
  <!-- 模型视频展示区域 -->
-    <section class="video-section" id="showcase">
-        <h2>Model Showcase</h2>
-        <div class="video-container">
-            <<video controls preload="metadata" style="width: 100%; height: auto;">
-    <source src="./videos/showcase-main.mp4" type="video/mp4">
-    你的浏览器不支持HTML5视频播放，请升级浏览器后重试。
-</video>
-            <div class="video-placeholder">
-                视频占位区域，上传视频后自动替换
-            </div>
-        </div>
-    </section>
+   <section class="video-section" id="showcase">
+    <h2>Model Showcase</h2>
+    <div class="video-container">
+        <video
+            controls
+            preload="metadata"
+            style="width: 100%; height: auto; background: #000;"
+        >
+            <source src="https://rcatia.com/videos/showcase-main.mp4" type="video/mp4">
+            你的浏览器不支持HTML5视频播放，请升级浏览器后重试。
+        </video>
+    </div>
+</section>
     <script>
 document.addEventListener('DOMContentLoaded', () => {
     const banner = document.querySelector('.hero-banner');
