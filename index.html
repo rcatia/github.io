@@ -79,12 +79,6 @@ body {
         .hero-banner {
             will-change: transform;
         }
-/* 彻底删除毛玻璃核心属性，完全无模糊遮挡 */
-.video-container, .glass-overlay {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: transparent !important;
-}
     </style>
 </head>
     <!-- 站点图标 -->
@@ -119,9 +113,7 @@ body {
              left: 0;
              width: 100%;
              z-index: 9999;
-             background-color: rgba(0, 0, 0, 0);
-             backdrop-filter: blur(12px);
-             -webkit-backdrop-filter: blur(12px);
+             background-color: #000000;
              display: flex;
              align-items: center;
              justify-content: space-between;
