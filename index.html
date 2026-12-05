@@ -118,7 +118,7 @@ body {
              align-items: center;
              justify-content: space-between;
              /* 核心修复：左右各留48px安全边距，菜单再也不贴边 */
-            padding: 6px 48px !important;
+            padding: 16px 48px !important;
             border-bottom: none !important;
             box-sizing: border-box;
         }
@@ -247,19 +247,28 @@ body {
 
         /* 移动端适配 */
         @media (max-width: 768px) {
-            .navbar {
-                padding: 0.8rem 1.6rem;
-            }
-            .site-logo {
-                height: 64px;
-            }
-            .nav-menu {
-                gap: 1.2rem;
-            }
-            .nav-menu a {
-                font-size: 0.9rem;
-            }
-        }
+  .navbar {
+    padding: 12px 16px !important;
+  }
+  .nav-menu {
+    gap: 12px;
+  }
+  .nav-menu a {
+    font-size: 14px !important;
+  }
+  .hero-content h1 {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-content p {
+    font-size: 16px !important;
+  }
+  .btn {
+    width: 80%;
+    text-align: center;
+    font-size: 18px;
+  }
+}
     </style>
  </head>
 <body>
@@ -278,11 +287,11 @@ body {
         </ul>
     </nav>
     <section class="hero-banner" id="home">
-    <div class="hero-content">
-        <h1 style="font-size:80px; font-weight: 700; color:#ffffff;">Rcatia's Mechanical World</h1>
-        <p>100% FDM Tested 3D Printable Models</p >
-        <a href=" " class="btn">View Rcatia models</a >
-    </div>
+  <div class="hero-content">
+    <h1>Rcatia's Mechanical World</h1>
+    <p>100% FDM Tested 3D Printable Models</p >
+    <a href=" " target="_blank" class="btn">View Rcatia models</a >
+  </div>
 </section>
 
  <!-- 模型视频展示区域 -->
