@@ -1,217 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 所有元信息全部是你自己的，无任何第三方残留 -->
-    <title>Rcatia's Mechanical World</title>
-    <meta name="keywords" content="Rcatia, Mechanical World, Global Development">
-    <meta property="og:site_name" content="Rcatia's Mechanical World">
-    <meta property="og:title" content="Rcatia's Mechanical World">
-    <meta property="og:type" content="website">
-    <meta property="og:description" content="This website allows people anywhere in the world to view Rcatia's models.">
-    <meta name="description" content="This website allows people anywhere in the world to view Rcatia's models.">
-
+    <title>全屏时钟</title>
     <style>
-        /* 全局重置，零默认样式残留 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #ffffff;
-            color: #333333;
-            overflow-x: hidden;
-        }
-
-        /* 视差容器核心 */
-        .parallax-container {
-            position: relative;
-            width: 100%;
-            min-height: 400vh;
-        }
-        .parallax-bg {
-            position: sticky;
-            top: 0;
-            width: 100%;
+            width: 100vw;
             height: 100vh;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
             overflow: hidden;
         }
-
-        /* 纯CSS绘制世界地图，无任何外部图片 */
-        .world-map {
-            position: absolute;
-            width: 180%;
-            height: 100%;
-            left: -40%;
-            top: 0;
-            opacity: 0.12;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 1000'%3E%3Cpath fill='%23666666' d='M200,200 Q300,150 400,220 Q500,280 450,400 Q400,500 300,480 Q200,450 180,350 Q160,250 200,200 Z M600,180 Q750,120 900,200 Q1000,280 950,420 Q880,520 720,500 Q600,470 570,350 Q550,240 600,180 Z M1100,220 Q1250,160 1400,240 Q1500,320 1450,460 Q1380,560 1220,540 Q1100,510 1070,390 Q1050,280 1100,220 Z M1550,300 Q1700,260 1800,340 Q1850,420 1800,520 Q1720,580 1600,560 Q1520,520 1530,420 Q1535,350 1550,300 Z M400,600 Q500,560 600,620 Q650,700 600,800 Q520,860 420,820 Q350,760 370,680 Q380,630 400,600 Z M1000,620 Q1150,580 1250,660 Q1300,740 1250,840 Q1170,900 1050,860 Q970,800 980,700 Q985,650 1000,620 Z'/%3E%3C/svg%3E");
-            background-size: cover;
-            background-position: center;
-            will-change: transform;
-        }
-
-        /* 时间轴内容层 */
-        .timeline-content {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-        }
-        .timeline-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 0 8vw;
-        }
-        .timeline-card {
-            max-width: 600px;
-        }
-        .timeline-year {
-            font-size: 72px;
-            font-weight: 200;
-            color: #999999;
-            margin-bottom: 24px;
-            will-change: transform, opacity;
-        }
-        .timeline-event {
-            font-size: 22px;
-            line-height: 1.6;
+        /* 时间数字样式，复刻极简七段数码管质感 */
+        .time-box {
+            font-size: 18vw;
+            font-weight: 100;
+            font-family: monospace;
             color: #222222;
-            margin-bottom: 16px;
-            will-change: transform, opacity;
+            letter-spacing: 0.05em;
+            line-height: 1;
         }
-        .timeline-number {
-            font-size: 56px;
-            font-weight: 300;
-            color: #666666;
-            margin-top: 32px;
-            will-change: transform, opacity;
+        /* 日期文字样式 */
+        .date-box {
+            font-size: 5vw;
+            font-weight: 200;
+            color: #444444;
+            margin-top: 40px;
+            letter-spacing: 0.1em;
         }
-        .timeline-number small {
-            font-size: 20px;
-            color: #999999;
-            margin-left: 8px;
-        }
-
-        /* 左右交替布局 */
-        .section-left .timeline-card {
-            margin-right: auto;
-        }
-        .section-right .timeline-card {
-            margin-left: auto;
-            text-align: right;
-        }
-
-        /* 区域标记点 */
-        .region-marker {
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background: #666666;
-            border-radius: 50%;
-            z-index: 5;
-            will-change: transform, opacity;
-        }
-        .marker-na { top: 35%; left: 25%; }
-        .marker-eu { top: 32%; left: 52%; }
-        .marker-as { top: 40%; left: 72%; }
     </style>
 </head>
 <body>
-    <div class="parallax-container">
-        <!-- 固定视差背景层 -->
-        <div class="parallax-bg">
-            <div class="world-map" id="worldMap"></div>
-            <div class="region-marker marker-na"></div>
-            <div class="region-marker marker-eu"></div>
-            <div class="region-marker marker-as"></div>
-        </div>
-
-        <!-- 滚动时间轴内容，完全对应你截图里的里程碑 -->
-        <div class="timeline-content">
-            <section class="timeline-section section-left">
-                <div class="timeline-card">
-                    <div class="timeline-year" data-speed="0.3">2016</div>
-                    <div class="timeline-event" data-speed="0.5">Launch of Digital Asset Fund 2</div>
-                    <div class="timeline-number" data-speed="0.4">4m<small>USD</small></div>
-                </div>
-            </section>
-
-            <section class="timeline-section section-right">
-                <div class="timeline-card">
-                    <div class="timeline-event" data-speed="0.5">Investment in Solana</div>
-                    <div class="timeline-number" data-speed="0.4">0.20<small>USD</small></div>
-                </div>
-            </section>
-
-            <section class="timeline-section section-left">
-                <div class="timeline-card">
-                    <div class="timeline-year" data-speed="0.3">2018</div>
-                    <div class="timeline-event" data-speed="0.5">North America office established</div>
-                </div>
-            </section>
-
-            <section class="timeline-section section-right">
-                <div class="timeline-card">
-                    <div class="timeline-event" data-speed="0.5">Global business expansion completed</div>
-                    <div class="timeline-number" data-speed="0.4">12<small>regions</small></div>
-                </div>
-            </section>
-        </div>
-    </div>
+    <div class="time-box" id="clock">00:00:00</div>
+    <div class="date-box" id="date">2026年12月5日 周六</div>
 
     <script>
-        // 页面标题终极锁，任何脚本都改不了
-        const FIXED_TITLE = "Rcatia's Mechanical World";
-        Object.defineProperty(document, 'title', {
-            set: () => {},
-            get: () => FIXED_TITLE,
-            configurable: false
-        });
-
-        // 原生视差滚动实现，无任何第三方库
-        const parallaxElements = document.querySelectorAll('[data-speed]');
-        const worldMap = document.getElementById('worldMap');
-        let ticking = false;
-
-        function updateParallax() {
-            const scrollY = window.pageYOffset;
-            
-            // 世界地图缓慢移动
-            worldMap.style.transform = `translateX(${scrollY * 0.15}px)`;
-
-            // 每个元素独立视差速度
-            parallaxElements.forEach(el => {
-                const speed = parseFloat(el.getAttribute('data-speed'));
-                const rect = el.getBoundingClientRect();
-                const elementCenter = rect.top + rect.height / 2;
-                const viewportCenter = window.innerHeight / 2;
-                const offset = (elementCenter - viewportCenter) * speed * -0.3;
-                
-                el.style.transform = `translateY(${offset}px)`;
-                // 滚动到可视区域时淡入
-                el.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(elementCenter - viewportCenter) / 600));
-            });
-
-            ticking = false;
+        // 补零工具函数，保证所有数字都是两位数格式
+        function padZero(num) {
+            return String(num).padStart(2, '0');
         }
 
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                window.requestAnimationFrame(updateParallax);
-                ticking = true;
-            }
-        });
+        // 时间更新核心函数
+        function updateClock() {
+            const now = new Date();
+            // 格式化时分秒
+            const hours = padZero(now.getHours());
+            const minutes = padZero(now.getMinutes());
+            const seconds = padZero(now.getSeconds());
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
 
-        // 初始化
-        updateParallax();
+            // 格式化中文日期+星期
+            const year = now.getFullYear();
+            const month = padZero(now.getMonth() + 1);
+            const day = padZero(now.getDate());
+            const weekList = ['周日','周一','周二','周三','周四','周五','周六'];
+            const week = weekList[now.getDay()];
+            document.getElementById('date').textContent = `${year}年${month}月${day}日 ${week}`;
+        }
+
+        // DOM加载完成后立刻初始化，避免白屏
+        document.addEventListener('DOMContentLoaded', () => {
+            updateClock(); // 页面打开立刻显示当前时间，不用等1秒
+            setInterval(updateClock, 1000); // 每秒自动刷新一次，精准同步系统时间
+        });
     </script>
 </body>
-</html>
+</html
