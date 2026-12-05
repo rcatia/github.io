@@ -38,22 +38,36 @@ body {
         }
         /* 标题内容层，永远在遮罩上方 */
         .hero-content {
-    .btn {
-    display: inline-block !important;
-    margin-top: 2rem !important;
-    padding: 1rem 2.5rem !important;
-    background-color: #ff7a00 !important;
-    color: #fff !important;
-    font-size: 1.1rem !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    border-radius: 50px !important;
-    border: none !important;
-    cursor: pointer !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 0 15px rgba(255, 122, 0, 0.5) !important;
+              /* 这里补之前说的水平居中代码 */
+              text-align: center !important;
 }
-
+        .hero-content h1 {
+              /* 专门给大标题加向上偏移，把Rcatia这几个字往上挪 */
+              margin-top: -300px !important;
+              margin-bottom: 120px !important;
+}
+/* 按钮样式，完全独立，不嵌套 */
+.btn {
+    all: unset !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 56px !important;
+    padding: 0 48px !important;
+    border-radius: 999px !important;
+    background-color: #ffc107 !important;
+    color: #fff !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+}
+/* 按钮悬浮效果 */
+.btn:hover {
+    background-color: #ff9a2e !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
+}
 .btn:hover {
     background-color: #ff9a2e !important;
     transform: translateY(-3px) !important;
@@ -94,20 +108,21 @@ body {
 
         /* 顶部固定导航栏 */
         .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 9999;
-            background-color: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(12px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            /* 核心修改：把上下内边距从1.8rem直接砍到12px，左右内边距砍到24px */
-            /* 导航栏总高度会自动收缩到164px，刚好只比140px高的Logo大一圈，完全不臃肿 */
-            padding: 12px 24px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             z-index: 9999;
+             background-color: rgba(0, 0, 0, 0);
+             backdrop-filter: blur(12px);
+             -webkit-backdrop-filter: blur(12px);
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             /* 核心修复：左右各留48px安全边距，菜单再也不贴边 */
+            padding: 6px 48px !important;
+            border-bottom: none !important;
+            box-sizing: border-box;
         }
 
         .logo-link {
@@ -268,15 +283,10 @@ body {
     <div class="hero-content">
         <h1>Rcatia Mechanical Clan</h1>
         <p>100% FDM Tested 3D Printable Models</p >
-        <a href=" " class="btn">浏览全部模型</a >
+        <a href=" " class="btn">View Rcatia models</a >
     </div>
 </section>
-    /* 点击按下状态 回弹反馈 */
-.btn:active {
-    transform: translateY(0);
-    box-shadow: 0 0 10px 4px rgba(255, 125, 0, 0.3);
-}
-     </section>
+
  <!-- 模型视频展示区域 -->
     <section class="video-section" id="showcase">
         <h2>Model Showcase</h2>
