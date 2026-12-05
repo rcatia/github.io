@@ -12,52 +12,112 @@
         }
         body {
             width: 100vw;
-            height: 100vh;
+            min-height: 100vh;
             background: #f0f0f0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            padding: 40px 60px;
             user-select: none;
-            overflow: hidden;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
         }
-        /* 时间数字样式，复刻极简七段数码管质感 */
+        /* 深色模式自动切换 */
+        body.dark-mode {
+            background: #121212;
+            color: #ffffff;
+        }
+
+        /* 调整到Logo级别的时间尺寸，精致不突兀 */
         .time-box {
-            font-size: 18vw;
-            font-weight: 100;
+            font-size: 12vw;
+            font-weight: 400;
             font-family: monospace;
             color: #222222;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             line-height: 1;
+            margin-bottom: 24px;
+            transition: color 0.3s ease;
         }
-        /* 日期文字样式 */
+        body.dark-mode .time-box {
+            color: #ffffff;
+        }
+
+        /* 对应缩小日期字号，和时间比例协调 */
         .date-box {
-            font-size: 5vw;
-            font-weight: 200;
+            font-size: 3vw;
+            font-weight: 300;
             color: #444444;
-            margin-top: 40px;
             letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode .date-box {
+            color: #cccccc;
+        }
+
+        /* 底部功能按钮组 */
+        .control-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+        .control-btn {
+            padding: 6px 14px;
+            border: 1px solid #999999;
+            background: #ffffff;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .control-btn:hover {
+            background: #eeeeee;
+        }
+        body.dark-mode .control-btn {
+            background: #333333;
+            color: #ffffff;
+            border-color: #666666;
+        }
+        body.dark-mode .control-btn:hover {
+            background: #444444;
         }
     </style>
 </head>
 <body>
     <div class="time-box" id="clock">00:00:00</div>
-    <div class="date-box" id="date">2026年12月5日 周六</div>
+    <div class="date-box" id="date">2026年12月05日 周六</div>
+
+    <div class="control-bar">
+        <button class="control-btn" id="fullscreenBtn">全屏</button>
+        <button class="control-btn" id="darkBtn">深色模式</button>
+        <button class="control-btn" id="dateToggle">隐藏日期</button>
+        <button class="control-btn" id="modeToggle">24H模式</button>
+    </div>
 
     <script>
-        // 补零工具函数，保证所有数字都是两位数格式
+        // 补零工具函数
         function padZero(num) {
             return String(num).padStart(2, '0');
         }
 
+        // 全局状态配置
+        let is12HourMode = false;
+        let showDate = true;
+
         // 时间更新核心函数
         function updateClock() {
             const now = new Date();
-            // 格式化时分秒
-            const hours = padZero(now.getHours());
+            let hours = now.getHours();
+            
+            // 12小时模式转换
+            if(is12HourMode) {
+                hours = hours > 12 ? hours - 12 : hours;
+                hours = hours === 0 ? 12 : hours;
+            }
+
             const minutes = padZero(now.getMinutes());
             const seconds = padZero(now.getSeconds());
-            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('clock').textContent = `${padZero(hours)}:${minutes}:${seconds}`;
 
             // 格式化中文日期+星期
             const year = now.getFullYear();
@@ -68,11 +128,35 @@
             document.getElementById('date').textContent = `${year}年${month}月${day}日 ${week}`;
         }
 
-        // DOM加载完成后立刻初始化，避免白屏
+        // 功能按钮绑定
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if(!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        document.getElementById('darkBtn').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        document.getElementById('dateToggle').addEventListener('click', (e) => {
+            showDate = !showDate;
+            document.getElementById('date').style.display = showDate ? 'block' : 'none';
+            e.target.textContent = showDate ? '隐藏日期' : '显示日期';
+        });
+
+        document.getElementById('modeToggle').addEventListener('click', (e) => {
+            is12HourMode = !is12HourMode;
+            e.target.textContent = is12HourMode ? '12H模式' : '24H模式';
+        });
+
+        // 初始化启动时钟
         document.addEventListener('DOMContentLoaded', () => {
-            updateClock(); // 页面打开立刻显示当前时间，不用等1秒
-            setInterval(updateClock, 1000); // 每秒自动刷新一次，精准同步系统时间
+            updateClock();
+            setInterval(updateClock, 1000);
         });
     </script>
 </body>
-</html
+</html>
